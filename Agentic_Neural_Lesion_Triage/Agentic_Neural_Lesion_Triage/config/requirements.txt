@@ -1,0 +1,10 @@
+streamlit
+ultralytics
+loguru
+tensorflow>=2.12
+torch
+pyyaml
+numpy
+pillow
+pandas
+scikit-learn

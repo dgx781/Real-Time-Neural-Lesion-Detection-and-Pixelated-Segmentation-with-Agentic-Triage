@@ -1,0 +1,56 @@
+prepare_dataset:
+  description: >
+    Load and preprocess the medical imaging dataset to ensure it is clean and 
+    properly formatted for model training.
+  expected_output: >
+    A cleaned and structured dataset ready for annotation and model training.
+  agent: DataAgent
+  tool: load_dataset
+  reward: 1.0
+
+auto_annotate_images:
+  description: >
+    Automatically annotate lesion regions in medical images using the SAM model.
+  expected_output: >
+    A dataset with precise lesion annotations and segmentation masks generated 
+    by the SAM model.
+  agent: DataAgent
+  tool: auto_annotate
+  reward: 1.5
+
+prepare_yolo_yaml:
+  description: >
+    Generate the YOLO data configuration YAML file required for object detection 
+    model training.
+  expected_output: >
+    YOLO-compatible dataset YAML configuration file created successfully.
+  agent: DataAgent
+  tool: prepare_yaml
+  reward: 0.8
+
+train_yolo:
+  description: >
+    Train the YOLO model on the annotated dataset for real-time lesion detection.
+  expected_output: >
+    A trained YOLO model capable of accurately detecting lesions in real-time images.
+  agent: ModelAgent
+  tool: yolo_train
+  reward: 3.0
+
+train_sam:
+  description: >
+    Fine-tune the SAM model for lesion segmentation using annotated medical images.
+  expected_output: >
+    A fine-tuned SAM segmentation model optimized for plaque and lesion segmentation.
+  agent: ModelAgent
+  tool: sam_train
+  reward: 2.5
+
+infer_sam:
+  description: >
+    Use the fine-tuned SAM model to segment lesions in new medical images.
+  expected_output: >
+    Segmentation masks for lesions in the provided medical images.
+  agent: ModelAgent
+  tool: sam_infer
+  reward: 1.5
